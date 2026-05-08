@@ -10,7 +10,8 @@ import { useFuncs } from "../../funcs";
 import { FaPlus, FaWikipediaW } from "react-icons/fa";
 import { GrSubtractCircle } from "react-icons/gr";
 import { SiNaver } from "react-icons/si";
-import { RiSpeakAiFill } from "react-icons/ri";
+// import { RiSpeakAiFill } from "react-icons/ri";
+import { PiSpeakerHighFill } from "react-icons/pi";
 
 // css
 import "./WordBox.scss";
@@ -80,7 +81,7 @@ const WordBox: React.FC<WordProps> = ({
       const updatedWord = { ...wordData, word: newWord } as Word;
       const updatedWordsArray: Word[] = staticData.updatedWordsArray(
         words,
-        updatedWord
+        updatedWord,
       );
       dispatch({ type: "SET_DATA_WORDS", value: updatedWordsArray });
       editedWordsQueue.enqueue(updatedWord);
@@ -99,7 +100,7 @@ const WordBox: React.FC<WordProps> = ({
       const updatedMeanWord = { ...wordData, mean: newMean } as Word;
       const updatedWordsArray: Word[] = staticData.updatedWordsArray(
         words,
-        updatedMeanWord
+        updatedMeanWord,
       );
       dispatch({ type: "SET_DATA_WORDS", value: updatedWordsArray });
       editedWordsQueue.enqueue(updatedMeanWord);
@@ -118,7 +119,7 @@ const WordBox: React.FC<WordProps> = ({
       const updatedMemoWord = { ...wordData, memo: newMemo } as Word;
       const updatedWordsArray: Word[] = staticData.updatedWordsArray(
         words,
-        updatedMemoWord
+        updatedMemoWord,
       );
       dispatch({ type: "SET_DATA_WORDS", value: updatedWordsArray });
       editedWordsQueue.enqueue(updatedMemoWord);
@@ -140,7 +141,7 @@ const WordBox: React.FC<WordProps> = ({
 
     const updatedWordsArray: Word[] = staticData.updatedWordsArray(
       words,
-      updatedWord
+      updatedWord,
     );
     dispatch({ type: "SET_DATA_WORDS", value: updatedWordsArray });
     editedWordsQueue.enqueue(updatedWord);
@@ -151,13 +152,13 @@ const WordBox: React.FC<WordProps> = ({
       ...wordData,
       is_incorrect: false,
       incorrect_lists: wordData.incorrect_lists.filter(
-        (listId: string) => listId !== incorrectList_id
+        (listId: string) => listId !== incorrectList_id,
       ),
     };
 
     const updatedWordsArray: Word[] = staticData.updatedWordsArray(
       words,
-      updatedWord
+      updatedWord,
     );
     dispatch({ type: "SET_DATA_WORDS", value: updatedWordsArray });
     editedWordsQueue.enqueue(updatedWord);
@@ -230,7 +231,7 @@ const WordBox: React.FC<WordProps> = ({
 
   // handler for convenience
   const handleKeyDown = (
-    e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     if (e.key === "Enter") {
       handleSaveWord();
@@ -333,7 +334,8 @@ const WordBox: React.FC<WordProps> = ({
             handlePlayAudio(word, language);
           }}
         >
-          <RiSpeakAiFill className="icon" />
+          {/* <RiSpeakAiFill className="icon" /> */}
+          <PiSpeakerHighFill className="icon" />
         </button>
         <button
           className="side-btn naver-dic-btn"
