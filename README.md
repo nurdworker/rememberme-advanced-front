@@ -44,6 +44,21 @@ npm install
 npm start
 ```
 
+4. **Build the Application**
+
+개발 환경 (localhost:3000):
+```bash
+npm start
+```
+
+프로덕션 빌드 (api.rememberme.nurd.work):
+```bash
+npm run build
+```
+
+> `.env.development` → `npm start` 시 자동 적용  
+> `.env.production` → `npm run build` 시 자동 적용
+
 ## Copyright
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

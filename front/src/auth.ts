@@ -35,7 +35,7 @@ export const auth = {
   getClientIdAndRedirectUri: async (): Promise<ClientData> => {
     try {
       const response = await axios.get<ClientData>(
-        `${api}/user?request=getClientIdAndRedirectUri`
+        `${api}/user?request=getClientIdAndRedirectUri`,
       );
       return {
         clientId: response.data.clientId,
@@ -53,9 +53,8 @@ export const auth = {
       const codeVerifier: string = auth.createCodeVerifier();
       localStorage.setItem("code_verifier", codeVerifier);
 
-      const codeChallenge: string = await auth.createCodeChallenge(
-        codeVerifier
-      );
+      const codeChallenge: string =
+        await auth.createCodeChallenge(codeVerifier);
 
       const { clientId, redirectUri }: ClientData =
         await auth.getClientIdAndRedirectUri();
@@ -96,7 +95,7 @@ export const auth = {
             oauthCode: oauthCode,
             codeVerifier: codeVerifier,
           },
-        }
+        },
       );
 
       const { userInfo, tokens } = response.data as SignResponse;
@@ -139,7 +138,7 @@ auth.api.interceptors.request.use(
     };
 
     const hasMissingData: boolean = Object.values(authData).some(
-      (value) => !value
+      (value) => !value,
     );
     const hasAnyData: boolean = Object.values(authData).some((value) => value);
 
@@ -171,7 +170,7 @@ auth.api.interceptors.request.use(
   (error: AxiosError) => {
     console.log("there is error on auth request interceptor");
     return Promise.reject(error);
-  }
+  },
 );
 
 // Response interceptor
@@ -222,15 +221,17 @@ auth.api.interceptors.response.use(
       if (error.response.status >= 500) {
         console.error("API error:", error.message);
       } else if (error.response.status >= 400 && error.response.status < 500) {
+        alert(error.response.status); // 400
+        alert(JSON.stringify(error.response));
         alert(
           "Authorization Error" +
             JSON.stringify(error.response?.data?.authResponse) ||
-            "Unknown error"
+            "Unknown error",
         );
         localStorage.clear();
         window.location.reload();
         return Promise.reject(error);
       }
     }
-  }
+  },
 );
